@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LORD MORALE LUXURY HOTEL & SUITE - Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://chidi569.github.io/HOTEL-WEBSITE9/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hotel"></i>
+                <span>LORD MORALE LUXURY HOTEL $ SUITE</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#rooms" class="nav-link" data-section="rooms">
+                        <i class="fas fa-bed"></i> Rooms
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#guests" class="nav-link" data-section="guests">
+                        <i class="fas fa-users"></i> Guests
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reservations" class="nav-link" data-section="reservations">
+                        <i class="fas fa-calendar-check"></i> Reservations
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reports" class="nav-link" data-section="reports">
+                        <i class="fas fa-chart-bar"></i> Reports
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                <p>Hotel Management Overview</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-rooms">0</h3>
+                        <p>Total Rooms</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon available">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="available-rooms">0</h3>
+                        <p>Available Rooms</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon occupied">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="occupied-rooms">0</h3>
+                        <p>Occupied Rooms</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-revenue">$0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <button class="action-btn" onclick="showSection('rooms')">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Room</span>
+                    </button>
+                    <button class="action-btn" onclick="showSection('guests')">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Add Guest</span>
+                    </button>
+                    <button class="action-btn" onclick="showSection('reservations')">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>New Reservation</span>
+                    </button>
+                    <button class="action-btn" onclick="loadReports()">
+                        <i class="fas fa-chart-line"></i>
+                        <span>View Reports</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rooms Section -->
+        <section id="rooms" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-bed"></i> Room Management</h1>
+                <button class="btn btn-primary" onclick="showRoomModal()">
+                    <i class="fas fa-plus"></i> Add Room
+                </button>
+            </div>
+
+            <div class="filters">
+                <select id="room-type-filter" onchange="filterRooms()">
+                    <option value="">All Room Types</option>
+                    <option value="single">Single</option>
+                    <option value="double">Double</option>
+                    <option value="suite">Suite</option>
+                    <option value="deluxe">Deluxe</option>
+                </select>
+                <select id="availability-filter" onchange="filterRooms()">
+                    <option value="">All Rooms</option>
+                    <option value="available">Available</option>
+                    <option value="occupied">Occupied</option>
+                </select>
+            </div>
+
+            <div class="rooms-grid" id="rooms-container">
+                <!-- Rooms will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Guests Section -->
+        <section id="guests" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-users"></i> Guest Management</h1>
+                <button class="btn btn-primary" onclick="showGuestModal()">
+                    <i class="fas fa-user-plus"></i> Add Guest
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Guest ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="guests-table">
+                        <!-- Guests will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reservations Section -->
+        <section id="reservations" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-calendar-check"></i> Reservation Management</h1>
+                <button class="btn btn-primary" onclick="showReservationModal()">
+                    <i class="fas fa-plus"></i> New Reservation
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Reservation ID</th>
+                            <th>Guest</th>
+                            <th>Room</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservations-table">
+                        <!-- Reservations will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-chart-bar"></i> Reports & Analytics</h1>
+            </div>
+
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3>Occupancy Report</h3>
+                    <div class="report-content">
+                        <div class="occupancy-stats">
+                            <div class="occupancy-item">
+                                <span class="label">Total Rooms:</span>
+                                <span class="value" id="report-total-rooms">0</span>
+                            </div>
+                            <div class="occupancy-item">
+                                <span class="label">Occupied:</span>
+                                <span class="value" id="report-occupied">0</span>
+                            </div>
+                            <div class="occupancy-item">
+                                <span class="label">Available:</span>
+                                <span class="value" id="report-available">0</span>
+                            </div>
+                            <div class="occupancy-item">
+                                <span class="label">Occupancy Rate:</span>
+                                <span class="value" id="report-occupancy-rate">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <h3>Revenue Report</h3>
+                    <div class="report-content">
+                        <div class="revenue-stats">
+                            <div class="revenue-item">
+                                <span class="label">Total Revenue:</span>
+                                <span class="value" id="report-total-revenue">$0</span>
+                            </div>
+                            <div class="revenue-item">
+                                <span class="label">Total Reservations:</span>
+                                <span class="value" id="report-total-reservations">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Add Room Modal -->
+    <div id="room-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Room</h2>
+                <span class="close" onclick="closeRoomModal()">&times;</span>
+            </div>
+            <form id="room-form" onsubmit="addRoom(event)">
+                <div class="form-group">
+                    <label for="room-number">Room Number:</label>
+                    <input type="text" id="room-number" required>
+                </div>
+                <div class="form-group">
+                    <label for="room-type">Room Type:</label>
+                    <select id="room-type" required>
+                        <option value="">Select Type</option>
+                        <option value="single">Single</option>
+                        <option value="double">Double</option>
+                        <option value="suite">Suite</option>
+                        <option value="deluxe">Deluxe</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="room-price">Price per Night ($):</label>
+                    <input type="number" id="room-price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Amenities:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="amenities" value="WiFi"> WiFi</label>
+                        <label><input type="checkbox" name="amenities" value="TV"> TV</label>
+                        <label><input type="checkbox" name="amenities" value="AC"> AC</label>
+                        <label><input type="checkbox" name="amenities" value="Mini Bar"> Mini Bar</label>
+                        <label><input type="checkbox" name="amenities" value="Jacuzzi"> Jacuzzi</label>
+                        <label><input type="checkbox" name="amenities" value="Balcony"> Balcony</label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeRoomModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Room</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Guest Modal -->
+    <div id="guest-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Guest</h2>
+                <span class="close" onclick="closeGuestModal()">&times;</span>
+            </div>
+            <form id="guest-form" onsubmit="addGuest(event)">
+                <div class="form-group">
+                    <label for="guest-id">Guest ID:</label>
+                    <input type="text" id="guest-id" required>
+                </div>
+                <div class="form-group">
+                    <label for="guest-name">Full Name:</label>
+                    <input type="text" id="guest-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="guest-email">Email:</label>
+                    <input type="email" id="guest-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="guest-phone">Phone:</label>
+                    <input type="tel" id="guest-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="guest-address">Address:</label>
+                    <textarea id="guest-address" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeGuestModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Guest</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Reservation Modal -->
+    <div id="reservation-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Make New Reservation</h2>
+                <span class="close" onclick="closeReservationModal()">&times;</span>
+            </div>
+            <form id="reservation-form" onsubmit="makeReservation(event)">
+                <div class="form-group">
+                    <label for="reservation-id">Reservation ID:</label>
+                    <input type="text" id="reservation-id" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-guest">Guest:</label>
+                    <select id="reservation-guest" required>
+                        <option value="">Select Guest</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-room">Available Rooms:</label>
+                    <select id="reservation-room" required>
+                        <option value="">Select Room</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="check-in-date">Check-in Date:</label>
+                        <input type="date" id="check-in-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="check-out-date">Check-out Date:</label>
+                        <input type="date" id="check-out-date" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeReservationModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Make Reservation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.ap.js"></script>
+</body>
+
+</html>
